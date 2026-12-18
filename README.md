@@ -4,7 +4,6 @@ An AI-powered waste classification web application that identifies waste materia
 
 Classifies **6 waste categories** with **92.88% accuracy** on an untouched held-out TrashNet test dataset.
 
-- **GitHub Repository:** [SahanaRSetty/EcoVision-AI](https://github.com/SahanaRSetty/EcoVision-AI)
 
 ---
 
