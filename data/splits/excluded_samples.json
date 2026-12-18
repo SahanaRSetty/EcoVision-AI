@@ -1,0 +1,20 @@
+[
+  {
+    "class": "glass",
+    "filename": "glass176.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass176.jpg",
+    "reason": "Exact duplicate of plastic/plastic152.jpg; visual inspection confirms a plastic bottle."
+  },
+  {
+    "class": "metal",
+    "filename": "metal91.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\metal\\metal91.jpg",
+    "reason": "Exact duplicate of glass/glass115.jpg; visual inspection confirms a glass bottle."
+  },
+  {
+    "class": "plastic",
+    "filename": "plastic332.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic332.jpg",
+    "reason": "Exact duplicate of glass/glass389.jpg; visual inspection confirms a glass bottle."
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "experiment_id": "exp_02_resnet18_class_weighted",
+  "arch": "resnet18",
+  "epochs_completed": 15,
+  "best_epoch": 14,
+  "best_val_metrics": {
+    "epoch": 14,
+    "val_loss": 0.32778834754055597,
+    "accuracy": 0.9129287598944591,
+    "macro_precision": 0.9162248254724163,
+    "macro_recall": 0.9054845267670656,
+    "macro_f1": 0.9102657488130782,
+    "weighted_f1": 0.9129583266926081,
+    "per_class_precision": {
+      "cardboard": 0.95,
+      "glass": 0.934211,
+      "metal": 0.863636,
+      "paper": 0.931818,
+      "plastic": 0.873239,
+      "trash": 0.944444
+    },
+    "per_class_recall": {
+      "cardboard": 0.934426,
+      "glass": 0.946667,
+      "metal": 0.919355,
+      "paper": 0.921348,
+      "plastic": 0.861111,
+      "trash": 0.85
+    },
+    "per_class_f1": {
+      "cardboard": 0.942149,
+      "glass": 0.940397,
+      "metal": 0.890625,
+      "paper": 0.926554,
+      "plastic": 0.867133,
+      "trash": 0.894737
+    }
+  },
+  "best_checkpoint_path": "D:\\EcoVision\\experiments\\exp_02_resnet18_class_weighted\\checkpoints\\best_model.pth",
+  "total_duration_sec": 4356.85
+}

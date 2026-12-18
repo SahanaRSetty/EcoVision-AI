@@ -1,0 +1,16 @@
+# Core Deep Learning & Computer Vision (Python 3.13+ compatible)
+torch>=2.11.0
+torchvision>=0.21.0
+opencv-python>=4.11.0
+pillow>=12.0.0
+numpy>=2.0.0
+
+# Evaluation & Visualization
+scikit-learn>=1.8.0
+matplotlib>=3.10.0
+seaborn>=0.13.0
+
+# Web Backend
+Flask>=3.1.0
+Werkzeug>=3.1.0
+python-dotenv>=1.0.0

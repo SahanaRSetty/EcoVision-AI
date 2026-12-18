@@ -1,0 +1,23 @@
+{
+  "experiment_id": "exp_01_resnet18_baseline",
+  "arch": "resnet18",
+  "splits_dir": "D:\\EcoVision\\data\\splits",
+  "experiments_dir": "D:\\EcoVision\\experiments",
+  "epochs": 15,
+  "batch_size": 16,
+  "num_workers": 0,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "dropout": 0.2,
+  "seed": 42,
+  "patience": 5,
+  "freeze_backbone": false,
+  "unfreeze_last_n_blocks": null,
+  "use_class_weights": false,
+  "label_smoothing": 0.0,
+  "scheduler": "reduce_on_plateau",
+  "device": "cpu",
+  "total_params": 11179590,
+  "trainable_params": 11179590,
+  "class_weights": null
+}

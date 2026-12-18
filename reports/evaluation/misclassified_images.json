@@ -1,0 +1,218 @@
+[
+  {
+    "filename": "paper3.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\paper\\paper3.jpg",
+    "true_class": "paper",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.649036,
+    "true_class_probability": 0.048695
+  },
+  {
+    "filename": "plastic10.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic10.jpg",
+    "true_class": "plastic",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.819236,
+    "true_class_probability": 0.025077
+  },
+  {
+    "filename": "paper304.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\paper\\paper304.jpg",
+    "true_class": "paper",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.817983,
+    "true_class_probability": 0.050884
+  },
+  {
+    "filename": "trash112.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\trash\\trash112.jpg",
+    "true_class": "trash",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.940649,
+    "true_class_probability": 0.011105
+  },
+  {
+    "filename": "paper226.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\paper\\paper226.jpg",
+    "true_class": "paper",
+    "predicted_class": "trash",
+    "predicted_confidence": 0.69574,
+    "true_class_probability": 0.117638
+  },
+  {
+    "filename": "glass6.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass6.jpg",
+    "true_class": "glass",
+    "predicted_class": "plastic",
+    "predicted_confidence": 0.624236,
+    "true_class_probability": 0.126041
+  },
+  {
+    "filename": "cardboard41.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\cardboard\\cardboard41.jpg",
+    "true_class": "cardboard",
+    "predicted_class": "paper",
+    "predicted_confidence": 0.990923,
+    "true_class_probability": 0.008803
+  },
+  {
+    "filename": "plastic40.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic40.jpg",
+    "true_class": "plastic",
+    "predicted_class": "glass",
+    "predicted_confidence": 0.994259,
+    "true_class_probability": 0.004089
+  },
+  {
+    "filename": "trash21.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\trash\\trash21.jpg",
+    "true_class": "trash",
+    "predicted_class": "plastic",
+    "predicted_confidence": 0.720559,
+    "true_class_probability": 0.011985
+  },
+  {
+    "filename": "plastic353.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic353.jpg",
+    "true_class": "plastic",
+    "predicted_class": "glass",
+    "predicted_confidence": 0.801245,
+    "true_class_probability": 0.198702
+  },
+  {
+    "filename": "plastic356.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic356.jpg",
+    "true_class": "plastic",
+    "predicted_class": "glass",
+    "predicted_confidence": 0.679129,
+    "true_class_probability": 0.239326
+  },
+  {
+    "filename": "metal183.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\metal\\metal183.jpg",
+    "true_class": "metal",
+    "predicted_class": "glass",
+    "predicted_confidence": 0.996321,
+    "true_class_probability": 0.003502
+  },
+  {
+    "filename": "cardboard128.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\cardboard\\cardboard128.jpg",
+    "true_class": "cardboard",
+    "predicted_class": "paper",
+    "predicted_confidence": 0.678022,
+    "true_class_probability": 0.002186
+  },
+  {
+    "filename": "glass406.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass406.jpg",
+    "true_class": "glass",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.83747,
+    "true_class_probability": 0.16203
+  },
+  {
+    "filename": "plastic364.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic364.jpg",
+    "true_class": "plastic",
+    "predicted_class": "paper",
+    "predicted_confidence": 0.627279,
+    "true_class_probability": 0.333724
+  },
+  {
+    "filename": "paper113.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\paper\\paper113.jpg",
+    "true_class": "paper",
+    "predicted_class": "plastic",
+    "predicted_confidence": 0.5083,
+    "true_class_probability": 0.187363
+  },
+  {
+    "filename": "plastic199.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic199.jpg",
+    "true_class": "plastic",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.993544,
+    "true_class_probability": 0.000354
+  },
+  {
+    "filename": "cardboard294.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\cardboard\\cardboard294.jpg",
+    "true_class": "cardboard",
+    "predicted_class": "paper",
+    "predicted_confidence": 0.93342,
+    "true_class_probability": 0.064713
+  },
+  {
+    "filename": "glass453.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass453.jpg",
+    "true_class": "glass",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.99879,
+    "true_class_probability": 0.000607
+  },
+  {
+    "filename": "plastic369.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic369.jpg",
+    "true_class": "plastic",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.849313,
+    "true_class_probability": 0.034149
+  },
+  {
+    "filename": "glass293.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass293.jpg",
+    "true_class": "glass",
+    "predicted_class": "plastic",
+    "predicted_confidence": 0.949099,
+    "true_class_probability": 0.048323
+  },
+  {
+    "filename": "glass298.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass298.jpg",
+    "true_class": "glass",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.920597,
+    "true_class_probability": 0.076399
+  },
+  {
+    "filename": "glass186.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass186.jpg",
+    "true_class": "glass",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.999998,
+    "true_class_probability": 0.0
+  },
+  {
+    "filename": "glass38.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass38.jpg",
+    "true_class": "glass",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.90383,
+    "true_class_probability": 0.079296
+  },
+  {
+    "filename": "plastic170.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\plastic\\plastic170.jpg",
+    "true_class": "plastic",
+    "predicted_class": "glass",
+    "predicted_confidence": 0.997937,
+    "true_class_probability": 0.001528
+  },
+  {
+    "filename": "cardboard143.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\cardboard\\cardboard143.jpg",
+    "true_class": "cardboard",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.91022,
+    "true_class_probability": 0.087669
+  },
+  {
+    "filename": "glass112.jpg",
+    "path": "D:\\EcoVision\\data\\raw\\dataset-resized\\glass\\glass112.jpg",
+    "true_class": "glass",
+    "predicted_class": "metal",
+    "predicted_confidence": 0.881194,
+    "true_class_probability": 0.109752
+  }
+]

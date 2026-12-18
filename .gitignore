@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Data and large artifacts
+data/raw/
+data/processed/
+*.zip
+
+# Model checkpoints & experiment outputs (keep manifests/reports tracked as needed)
+models/checkpoints/*.pth
+models/checkpoints/*.pt
+experiments/*/checkpoints/
+
+# Logs, caches & temporary uploads
+*.log
+*.tmp
+tmp/
+uploads/
+app/static/uploads/
+.pytest_cache/
+.ipynb_checkpoints/
+backups/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

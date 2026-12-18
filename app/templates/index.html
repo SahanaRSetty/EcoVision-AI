@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoVision AI — Smart Waste Classification System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+            <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+            <path d="m14 16-3 3 3 3"/>
+            <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+            <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">EcoVision AI</h1>
+          <p class="brand-subtitle">Smart Waste Classification System</p>
+        </div>
+      </div>
+
+      <div class="status-pill" id="model-status-pill" role="status" aria-live="polite">
+        <span class="status-dot" id="model-status-dot"></span>
+        <span id="model-status-text">Checking model status...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero / Overview + Actual Session Stats -->
+    <section class="overview-grid" aria-label="System Overview">
+      <div class="card intro-card">
+        <h2>Intelligent Material Recognition</h2>
+        <p>
+          Upload a waste item photo to classify it across six recyclable and non-recyclable categories
+          using a trained ResNet18 transfer-learning model.
+        </p>
+        <div class="meta-chips" id="model-meta-chips">
+          <span class="chip" id="chip-arch">Architecture: —</span>
+          <span class="chip" id="chip-input">Input: —</span>
+          <span class="chip" id="chip-threshold">Warning Threshold: —</span>
+        </div>
+      </div>
+
+      <div class="card stats-card">
+        <h3>Session Statistics</h3>
+        <p class="stats-note">Computed live from your recorded browser prediction history.</p>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Total Predictions</span>
+            <strong class="stat-value" id="stat-total">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Avg Confidence</span>
+            <strong class="stat-value" id="stat-avg-conf">—</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Top Category</span>
+            <strong class="stat-value" id="stat-top-class">—</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Waste Categories -->
+    <section class="card categories-section" aria-label="Supported Waste Categories">
+      <div class="section-header">
+        <h2>Six Supported Waste Categories</h2>
+        <span class="section-badge">6 Classes</span>
+      </div>
+      <div class="categories-grid" id="categories-grid">
+        <div class="category-card" data-category="cardboard">
+          <span class="cat-icon" aria-hidden="true">📦</span>
+          <div>
+            <h3>Cardboard</h3>
+            <p>Corrugated boxes &amp; packaging</p>
+          </div>
+        </div>
+        <div class="category-card" data-category="glass">
+          <span class="cat-icon" aria-hidden="true">🍾</span>
+          <div>
+            <h3>Glass</h3>
+            <p>Bottles, jars &amp; glass containers</p>
+          </div>
+        </div>
+        <div class="category-card" data-category="metal">
+          <span class="cat-icon" aria-hidden="true">🥫</span>
+          <div>
+            <h3>Metal</h3>
+            <p>Aluminum cans, tins &amp; foil</p>
+          </div>
+        </div>
+        <div class="category-card" data-category="paper">
+          <span class="cat-icon" aria-hidden="true">📄</span>
+          <div>
+            <h3>Paper</h3>
+            <p>Sheets, newspapers &amp; printed paper</p>
+          </div>
+        </div>
+        <div class="category-card" data-category="plastic">
+          <span class="cat-icon" aria-hidden="true">🧴</span>
+          <div>
+            <h3>Plastic</h3>
+            <p>Bottles, containers &amp; polymers</p>
+          </div>
+        </div>
+        <div class="category-card" data-category="trash">
+          <span class="cat-icon" aria-hidden="true">🗑️</span>
+          <div>
+            <h3>Trash</h3>
+            <p>Non-recyclable mixed waste</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Classifier Workspace: Input Tabs (Left) & Results (Right) -->
+    <section class="workspace-grid" aria-label="Image Classification Workspace">
+      <!-- Input Workspace Panel (Left) -->
+      <div class="card upload-card">
+        <div class="input-tabs" role="tablist" aria-label="Waste classification input mode">
+          <button
+            type="button"
+            class="input-tab active"
+            id="tab-upload-btn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-upload"
+          >Upload Image</button>
+          <button
+            type="button"
+            class="input-tab"
+            id="tab-webcam-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-webcam"
+          >Live Webcam</button>
+        </div>
+
+        <!-- Upload Image Tab Panel -->
+        <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload-btn">
+          <div class="section-header">
+            <h2>Image Upload</h2>
+            <span class="section-hint">JPG, PNG, WEBP, BMP (Max 10 MB)</span>
+          </div>
+
+          <div
+            class="drop-zone"
+            id="drop-zone"
+            tabindex="0"
+            role="button"
+            aria-label="Drop an image here or press Enter to browse files"
+          >
+            <input
+              type="file"
+              id="file-input"
+              accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp"
+              hidden
+            >
+            <div class="drop-zone-prompt" id="drop-zone-prompt">
+              <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <p class="drop-title">Drag &amp; drop a waste image here</p>
+              <p class="drop-subtitle">or</p>
+              <button type="button" class="btn btn-secondary" id="browse-btn">Browse Image</button>
+            </div>
+
+            <div class="preview-container hidden" id="preview-container">
+              <img id="image-preview" src="" alt="Selected waste item preview">
+              <div class="preview-meta">
+                <span id="preview-filename" class="preview-filename"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="clear-image-btn">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-error hidden" id="upload-error" role="alert"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary btn-lg" id="predict-btn" disabled>
+              <span class="spinner hidden" id="predict-spinner" aria-hidden="true"></span>
+              <span id="predict-btn-text">Classify Waste Image</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Webcam Tab Panel -->
+        <div
+          id="panel-webcam"
+          class="webcam-section hidden"
+          role="tabpanel"
+          aria-labelledby="tab-webcam-btn"
+          aria-label="Live Webcam Classification"
+        >
+          <div class="section-header">
+            <h2>Live Webcam</h2>
+            <span class="section-hint" id="webcam-status-badge">Camera Inactive</span>
+          </div>
+
+          <div class="webcam-viewport" id="webcam-viewport">
+            <video id="webcam-video" autoplay playsinline muted class="hidden"></video>
+            <canvas id="webcam-canvas" hidden></canvas>
+            <div class="webcam-placeholder" id="webcam-placeholder">
+              <p>Start your camera to classify waste items in real time (~1.8s interval).</p>
+            </div>
+          </div>
+
+          <div class="alert alert-error hidden" id="webcam-error" role="alert"></div>
+
+          <div class="webcam-controls">
+            <button type="button" class="btn btn-primary" id="start-camera-btn">Start Camera</button>
+            <button type="button" class="btn btn-danger-outline" id="stop-camera-btn" disabled>Stop Camera</button>
+            <label class="interval-label" for="webcam-interval-select">
+              Interval
+              <select id="webcam-interval-select" class="interval-select" aria-label="Webcam prediction interval">
+                <option value="1500">1.5s</option>
+                <option value="1800" selected>1.8s</option>
+                <option value="2000">2.0s</option>
+                <option value="3000">3.0s</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction Result Panel -->
+      <div class="card result-card" aria-live="polite">
+        <div class="section-header">
+          <h2>Classification Result</h2>
+          <span class="section-hint" id="inference-time-badge"></span>
+        </div>
+
+        <div class="empty-state" id="result-empty-state">
+          <div class="empty-icon" aria-hidden="true">🔍</div>
+          <h3>No Prediction Yet</h3>
+          <p>Select or drop a waste image and click <strong>Classify Waste Image</strong> to view class probabilities.</p>
+        </div>
+
+        <div class="result-content hidden" id="result-content">
+          <div class="result-hero">
+            <div>
+              <span class="result-label">Predicted Category</span>
+              <div class="result-class-badge" id="result-class">—</div>
+            </div>
+            <div class="result-confidence-box">
+              <span class="result-label">Confidence</span>
+              <strong class="result-confidence" id="result-confidence">0.00%</strong>
+            </div>
+          </div>
+
+          <div class="alert alert-warning hidden" id="low-confidence-warning" role="status"></div>
+
+          <div class="probabilities-section">
+            <h3>All Six Class Probabilities</h3>
+            <div class="probability-bars" id="probability-bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explainable AI: Grad-CAM Panel -->
+    <section aria-label="Grad-CAM Visual Explanation">
+      <details class="card explain-section" id="gradcam-details">
+        <summary class="explain-summary">
+          <div>
+            <h2 class="explain-title">Why This Prediction?</h2>
+            <p class="section-subtitle">Visual Grad-CAM explanation showing which regions influenced the CNN.</p>
+          </div>
+          <span class="section-badge">Explainable AI</span>
+        </summary>
+
+        <div class="explain-body">
+          <div class="explain-toolbar">
+            <button type="button" class="btn btn-secondary" id="explain-btn" disabled>
+              <span class="spinner spinner-dark hidden" id="explain-spinner" aria-hidden="true"></span>
+              <span id="explain-btn-text">Generate Grad-CAM Explanation</span>
+            </button>
+            <span class="section-hint" id="gradcam-meta-badge"></span>
+          </div>
+
+          <div class="alert alert-error hidden" id="explain-error" role="alert"></div>
+
+          <div class="empty-state empty-state-compact" id="explain-empty-state">
+            <p>Select an image or start the webcam, then click <strong>Generate Grad-CAM Explanation</strong> to inspect model attention.</p>
+          </div>
+
+          <div class="explain-content hidden" id="explain-content">
+            <div class="gradcam-grid">
+              <figure class="gradcam-card">
+                <img id="gradcam-original" src="" alt="Original input image">
+                <figcaption>Original Image</figcaption>
+              </figure>
+              <figure class="gradcam-card">
+                <img id="gradcam-heatmap" src="" alt="Grad-CAM activation heatmap">
+                <figcaption>Grad-CAM Heatmap</figcaption>
+              </figure>
+              <figure class="gradcam-card">
+                <img id="gradcam-overlay" src="" alt="Grad-CAM heatmap overlay">
+                <figcaption>Heatmap Overlay</figcaption>
+              </figure>
+            </div>
+            <p class="gradcam-caption" id="gradcam-caption"></p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Model Performance Dashboard -->
+    <section class="card performance-section" id="model-performance-section" aria-label="Model Performance">
+      <div class="section-header history-header">
+        <div>
+          <h2>Model Performance</h2>
+          <p class="section-subtitle" id="perf-scope-note">
+            Held-out TrashNet test set evaluation results (not live webcam accuracy).
+          </p>
+        </div>
+        <span class="section-badge">Untouched Test Set</span>
+      </div>
+
+      <div class="alert alert-error hidden" id="perf-error" role="alert"></div>
+
+      <div id="perf-content">
+        <div class="perf-kpi-grid" id="perf-kpi-grid">
+          <div class="perf-kpi-card">
+            <span class="stat-label">Test Accuracy</span>
+            <strong class="perf-kpi-value" id="perf-acc">—</strong>
+          </div>
+          <div class="perf-kpi-card">
+            <span class="stat-label">Macro Precision</span>
+            <strong class="perf-kpi-value" id="perf-macro-prec">—</strong>
+          </div>
+          <div class="perf-kpi-card">
+            <span class="stat-label">Macro Recall</span>
+            <strong class="perf-kpi-value" id="perf-macro-rec">—</strong>
+          </div>
+          <div class="perf-kpi-card">
+            <span class="stat-label">Macro F1</span>
+            <strong class="perf-kpi-value" id="perf-macro-f1">—</strong>
+          </div>
+          <div class="perf-kpi-card">
+            <span class="stat-label">Weighted F1</span>
+            <strong class="perf-kpi-value" id="perf-weighted-f1">—</strong>
+          </div>
+          <div class="perf-kpi-card">
+            <span class="stat-label">Test Samples</span>
+            <strong class="perf-kpi-value" id="perf-samples">—</strong>
+            <span class="perf-kpi-sub" id="perf-sample-split">—</span>
+          </div>
+        </div>
+
+        <div class="perf-split-grid">
+          <div class="perf-subcard">
+            <h3>Per-Class Test Performance</h3>
+            <div class="table-wrapper">
+              <table class="history-table perf-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Class</th>
+                    <th scope="col">Precision</th>
+                    <th scope="col">Recall</th>
+                    <th scope="col">F1-Score</th>
+                    <th scope="col">Support</th>
+                  </tr>
+                </thead>
+                <tbody id="perf-per-class-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="perf-subcard">
+            <h3>Confusion Matrix (Actual vs. Predicted)</h3>
+            <div class="table-wrapper">
+              <table class="cm-table" id="perf-cm-table" aria-label="Test set confusion matrix"></table>
+            </div>
+            <p class="cm-note">
+              Diagonal cells show correct predictions; off-diagonal cells show misclassifications between categories.
+            </p>
+          </div>
+        </div>
+
+        <div class="perf-model-info" id="perf-model-info">
+          <div class="info-item"><span>Architecture</span><strong id="info-arch">—</strong></div>
+          <div class="info-item"><span>Classes</span><strong id="info-classes">—</strong></div>
+          <div class="info-item"><span>Input Size</span><strong id="info-input">—</strong></div>
+          <div class="info-item"><span>Preprocessing</span><strong id="info-prep">—</strong></div>
+          <div class="info-item"><span>Training Approach</span><strong id="info-train">—</strong></div>
+          <div class="info-item"><span>Inference Device</span><strong id="info-device">—</strong></div>
+          <div class="info-item info-item-wide"><span>Selected Experiment</span><strong id="info-exp">—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prediction History -->
+    <section class="card history-section" aria-label="Prediction History">
+      <div class="section-header history-header">
+        <div>
+          <h2>Prediction History</h2>
+          <p class="section-subtitle">Stored locally in your browser via <code>localStorage</code>.</p>
+        </div>
+        <div class="history-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn" disabled>Export CSV</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="clear-history-btn" disabled>Clear History</button>
+        </div>
+      </div>
+
+      <div class="empty-state empty-state-compact" id="history-empty-state">
+        <p>No predictions recorded yet. Classified images will appear here with timestamps and confidence scores.</p>
+      </div>
+
+      <div class="table-wrapper hidden" id="history-table-wrapper">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th scope="col">Timestamp</th>
+              <th scope="col">Source</th>
+              <th scope="col">File / Item</th>
+              <th scope="col">Predicted Class</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Inference Time</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>EcoVision AI — Smart Waste Classification System &bull; Powered by PyTorch ResNet18 &amp; Flask</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

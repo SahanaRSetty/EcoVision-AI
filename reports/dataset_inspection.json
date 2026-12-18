@@ -1,0 +1,387 @@
+{
+  "source_root": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master",
+  "dataset_dir": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized",
+  "expected_classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "found_classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "matches_expected_classes": true,
+  "non_dir_items_in_dataset_dir": [],
+  "total_images": 2527,
+  "class_counts": {
+    "cardboard": 403,
+    "glass": 501,
+    "metal": 410,
+    "paper": 594,
+    "plastic": 482,
+    "trash": 137
+  },
+  "class_percentages": {
+    "cardboard": 15.95,
+    "glass": 19.83,
+    "metal": 16.22,
+    "paper": 23.51,
+    "plastic": 19.07,
+    "trash": 5.42
+  },
+  "imbalance_ratio_max_to_min": 4.336,
+  "dimensions": {
+    "512x384": 2527
+  },
+  "image_modes": {
+    "RGB": 2527
+  },
+  "image_formats": {
+    "JPEG": 2527
+  },
+  "file_extensions": {
+    ".jpg": 2527
+  },
+  "corrupted_count": 0,
+  "corrupted_files": [],
+  "exact_byte_duplicate_groups": 3,
+  "exact_byte_duplicate_extra_files": 3,
+  "exact_byte_duplicates": [
+    {
+      "sha256": "81546d1362d75fc60718e5852593c58f66f813e8c1e9d1eae6871fedb02e2868",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass115.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass115.jpg"
+        },
+        {
+          "class": "metal",
+          "filename": "metal91.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\metal\\metal91.jpg"
+        }
+      ]
+    },
+    {
+      "sha256": "c41b99aec8a3257c8668a2144ebbaf8042018f0a85d88e22bf4e413b43693dd8",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass176.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass176.jpg"
+        },
+        {
+          "class": "plastic",
+          "filename": "plastic152.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\plastic\\plastic152.jpg"
+        }
+      ]
+    },
+    {
+      "sha256": "e971f4f8f50e960e454ea724cec922fc2988bbf4027aa48b553e139bb5890968",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass389.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass389.jpg"
+        },
+        {
+          "class": "plastic",
+          "filename": "plastic332.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\plastic\\plastic332.jpg"
+        }
+      ]
+    }
+  ],
+  "exact_pixel_duplicate_groups": 3,
+  "exact_pixel_duplicate_extra_files": 3,
+  "exact_pixel_duplicates": [
+    {
+      "pixel_sha256": "773714becad5cb46c4810222b38786950b5899370dee16db61cbb06508274c80",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass115.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass115.jpg"
+        },
+        {
+          "class": "metal",
+          "filename": "metal91.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\metal\\metal91.jpg"
+        }
+      ]
+    },
+    {
+      "pixel_sha256": "c0bd4e6b9e5b96a427726b5ed16a306409ade46470370750b1bbac84df82c7b8",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass176.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass176.jpg"
+        },
+        {
+          "class": "plastic",
+          "filename": "plastic152.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\plastic\\plastic152.jpg"
+        }
+      ]
+    },
+    {
+      "pixel_sha256": "4053b7bcec0ead0c6dac9b8c010ad33535a87e2104358e9804cefb60040957a2",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass389.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass389.jpg"
+        },
+        {
+          "class": "plastic",
+          "filename": "plastic332.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\plastic\\plastic332.jpg"
+        }
+      ]
+    }
+  ],
+  "cross_class_byte_duplicates": [
+    {
+      "sha256": "81546d1362d75fc60718e5852593c58f66f813e8c1e9d1eae6871fedb02e2868",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass115.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass115.jpg"
+        },
+        {
+          "class": "metal",
+          "filename": "metal91.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\metal\\metal91.jpg"
+        }
+      ]
+    },
+    {
+      "sha256": "c41b99aec8a3257c8668a2144ebbaf8042018f0a85d88e22bf4e413b43693dd8",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass176.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass176.jpg"
+        },
+        {
+          "class": "plastic",
+          "filename": "plastic152.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\plastic\\plastic152.jpg"
+        }
+      ]
+    },
+    {
+      "sha256": "e971f4f8f50e960e454ea724cec922fc2988bbf4027aa48b553e139bb5890968",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass389.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass389.jpg"
+        },
+        {
+          "class": "plastic",
+          "filename": "plastic332.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\plastic\\plastic332.jpg"
+        }
+      ]
+    }
+  ],
+  "cross_class_pixel_duplicates": [
+    {
+      "pixel_sha256": "773714becad5cb46c4810222b38786950b5899370dee16db61cbb06508274c80",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass115.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass115.jpg"
+        },
+        {
+          "class": "metal",
+          "filename": "metal91.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\metal\\metal91.jpg"
+        }
+      ]
+    },
+    {
+      "pixel_sha256": "c0bd4e6b9e5b96a427726b5ed16a306409ade46470370750b1bbac84df82c7b8",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass176.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass176.jpg"
+        },
+        {
+          "class": "plastic",
+          "filename": "plastic152.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\plastic\\plastic152.jpg"
+        }
+      ]
+    },
+    {
+      "pixel_sha256": "4053b7bcec0ead0c6dac9b8c010ad33535a87e2104358e9804cefb60040957a2",
+      "count": 2,
+      "items": [
+        {
+          "class": "glass",
+          "filename": "glass389.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\glass\\glass389.jpg"
+        },
+        {
+          "class": "plastic",
+          "filename": "plastic332.jpg",
+          "path": "C:\\Users\\sahan\\Desktop\\trashnet-master\\trashnet-master\\data\\dataset-resized\\plastic\\plastic332.jpg"
+        }
+      ]
+    }
+  ],
+  "existing_splits_analysis": {
+    "one-indexed-files-notrash_train.txt": {
+      "exists": true,
+      "num_entries": 1768,
+      "label_counts": {
+        "1": 354,
+        "2": 403,
+        "3": 287,
+        "4": 347,
+        "5": 286,
+        "6": 91
+      },
+      "filename_prefix_counts": {
+        "cardboard": 287,
+        "glass": 354,
+        "metal": 286,
+        "paper": 403,
+        "plastic": 347,
+        "trash": 91
+      },
+      "missing_in_dataset_count": 0,
+      "missing_in_dataset_sample": []
+    },
+    "one-indexed-files-notrash_val.txt": {
+      "exists": true,
+      "num_entries": 328,
+      "label_counts": {
+        "1": 65,
+        "2": 83,
+        "3": 46,
+        "4": 61,
+        "5": 56,
+        "6": 17
+      },
+      "filename_prefix_counts": {
+        "cardboard": 46,
+        "glass": 65,
+        "metal": 56,
+        "paper": 83,
+        "plastic": 61,
+        "trash": 17
+      },
+      "missing_in_dataset_count": 0,
+      "missing_in_dataset_sample": []
+    },
+    "one-indexed-files-notrash_test.txt": {
+      "exists": true,
+      "num_entries": 431,
+      "label_counts": {
+        "1": 82,
+        "2": 108,
+        "3": 70,
+        "4": 74,
+        "5": 68,
+        "6": 29
+      },
+      "filename_prefix_counts": {
+        "cardboard": 70,
+        "glass": 82,
+        "metal": 68,
+        "paper": 108,
+        "plastic": 74,
+        "trash": 29
+      },
+      "missing_in_dataset_count": 0,
+      "missing_in_dataset_sample": []
+    },
+    "one-indexed-files.txt": {
+      "exists": true,
+      "num_entries": 2527,
+      "label_counts": {
+        "1": 501,
+        "2": 594,
+        "3": 403,
+        "4": 482,
+        "5": 410,
+        "6": 137
+      },
+      "filename_prefix_counts": {
+        "cardboard": 403,
+        "glass": 501,
+        "metal": 410,
+        "paper": 594,
+        "plastic": 482,
+        "trash": 137
+      },
+      "missing_in_dataset_count": 0,
+      "missing_in_dataset_sample": []
+    },
+    "zero-indexed-files.txt": {
+      "exists": true,
+      "num_entries": 2527,
+      "label_counts": {
+        "0": 501,
+        "1": 594,
+        "2": 403,
+        "3": 482,
+        "4": 410,
+        "5": 137
+      },
+      "filename_prefix_counts": {
+        "cardboard": 403,
+        "glass": 501,
+        "metal": 410,
+        "paper": 594,
+        "plastic": 482,
+        "trash": 137
+      },
+      "missing_in_dataset_count": 0,
+      "missing_in_dataset_sample": []
+    },
+    "notrash_split_leakage": {
+      "train_vs_val": {
+        "filename_overlap": 0,
+        "byte_hash_overlap": 1,
+        "pixel_hash_overlap": 1
+      },
+      "train_vs_test": {
+        "filename_overlap": 0,
+        "byte_hash_overlap": 1,
+        "pixel_hash_overlap": 1
+      },
+      "val_vs_test": {
+        "filename_overlap": 0,
+        "byte_hash_overlap": 0,
+        "pixel_hash_overlap": 0
+      }
+    }
+  }
+}
